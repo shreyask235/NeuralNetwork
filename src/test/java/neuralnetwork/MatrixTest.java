@@ -162,6 +162,93 @@ public class MatrixTest {
     }
 
     @Test
+    public void testMultiplyVectorIncompatibleDimensions() {
+        double[][] value = {
+                {1, 2, 3},
+                {4, 5, 6}
+        };
+
+        double[] values = {1, 2, 3, 4};
+
+        Matrix W = new Matrix(value);
+        Vector x = new Vector(values);
+
+        assertThrows(IllegalArgumentException.class, ()->Matrix.multiplyVector(W,x));
+    }
+
+    @Test
+    public void testMultiplyVector() {
+        double[][] values = {
+                {1, 2, 3},
+                {4, 5, 6}
+        };
+
+        Matrix W = new Matrix(values);
+
+        Vector x = new Vector(new double[]{1, 1, 1});
+
+        Vector result = Matrix.multiplyVector(W, x);
+
+        assertEquals(2, result.size());
+        assertEquals(6, result.get(0));
+        assertEquals(15, result.get(1));
+
+    }
+
+    @Test
+    public void testElementWiseMultiply() {
+        Matrix A = new Matrix(new double[][]{
+                {1, 2},
+                {3, 4}
+        });
+
+        Matrix B = new Matrix(new double[][]{
+                {5, 6},
+                {7, 8}
+        });
+
+        Matrix result = Matrix.elementWiseMultiply(A, B);
+
+        assertEquals(5, result.get(0, 0));
+        assertEquals(12, result.get(0, 1));
+        assertEquals(21, result.get(1, 0));
+        assertEquals(32, result.get(1, 1));
+    }
+
+    @Test
+    public void testElementWiseMultiplyIncompatibleDimensions() {
+        Matrix A = new Matrix(2, 3);
+        Matrix B = new Matrix(3, 2);
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> Matrix.elementWiseMultiply(A, B)
+        );
+    }
+
+    @Test
+    public void testElementWiseMultiplyDoesNotModifyOriginalMatrices() {
+        Matrix A = new Matrix(new double[][]{
+                {1, 2},
+                {3, 4}
+        });
+
+        Matrix B = new Matrix(new double[][]{
+                {5, 6},
+                {7, 8}
+        });
+
+        Matrix.elementWiseMultiply(A, B);
+
+        assertEquals(1, A.get(0, 0));
+        assertEquals(4, A.get(1, 1));
+
+        assertEquals(5, B.get(0, 0));
+        assertEquals(8, B.get(1, 1));
+    }
+
+
+    @Test
     public void testScale() {
         Matrix A = new Matrix(new double[][]{{1, 2}, {3, 4}});
 

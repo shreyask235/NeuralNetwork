@@ -97,6 +97,21 @@ public class Matrix {
         return new Matrix(values);
     }
 
+    public static Vector multiplyVector(Matrix W, Vector x) {
+        if(W.colCount() != x.size()) {
+            throw new IllegalArgumentException("Dimensions do not match!");
+        }
+
+        double[] value = new double[W.rowCount()];
+
+        for(int i = 0; i < W.rowCount(); i++) {
+            Vector row = W.rows[i];
+            value[i] = Vector.dot(row, x);
+        }
+
+        return new Vector(value);
+    }
+
     public static Matrix multiply(Matrix A, Matrix B) {
 
         if(A.colCount() != B.rowCount()) {
@@ -108,6 +123,24 @@ public class Matrix {
             Vector row = A.rows[i];
             for(int j = 0; j < B.colCount(); j++) {
                 values[i][j] = Vector.dot(row, B.getColumn(j));
+            }
+        }
+
+        return new Matrix(values);
+    }
+
+    public static Matrix elementWiseMultiply(Matrix A, Matrix B) {
+        if(A.rowCount() != B.rowCount() || A.colCount() != B.colCount()) {
+            throw new IllegalArgumentException("Matrix Dimensions do not match!");
+        }
+
+        int row = A.rowCount();
+        int col = A.colCount();
+        double[][] values = new double[row][col];
+
+        for(int i = 0; i < row; i++) {
+            for(int j = 0; j < col; j++) {
+                values[i][j] = A.get(i,j) * B.get(i,j);
             }
         }
 
