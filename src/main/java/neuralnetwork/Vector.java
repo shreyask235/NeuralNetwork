@@ -28,6 +28,8 @@ public class Vector {
         }
     }
 
+
+
     public double get(int index) {
         return values[index];
     }
