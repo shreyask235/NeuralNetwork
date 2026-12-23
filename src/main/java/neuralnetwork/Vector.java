@@ -103,7 +103,7 @@ public class Vector {
     }
 
     public static Vector cross(Vector a, Vector b) {
-        if(a.size() != b.size() || (a.size() != 3 && b.size() != 3)) {
+        if(a.size() != 3 || b.size() != 3) {
             throw new IllegalArgumentException("Vector dimensions do not match");
         }
 
