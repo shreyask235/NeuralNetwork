@@ -61,6 +61,10 @@ public class Matrix {
     }
 
     public static Matrix add(Matrix A, Matrix B) {
+        if (A == null || B == null) {
+            throw new IllegalArgumentException("Matrices cannot be null");
+        }
+
         if(A.rowCount() != B.rowCount() || A.colCount() != B.colCount()) {
             throw new IllegalArgumentException("Matrix Dimensions do not match!");
         }
@@ -76,10 +80,31 @@ public class Matrix {
         }
 
         return new Matrix(values);
+    }
 
+    public static Matrix addScalar(Matrix A, int scalar) {
+        if (A == null) {
+            throw new IllegalArgumentException("Matrix cannot be null");
+        }
+
+        int row = A.rowCount();
+        int col = A.colCount();
+        double[][] values = new double[row][col];
+
+        for(int i = 0; i < row; i++) {
+            for(int j = 0; j < col; j++) {
+                values[i][j] = A.get(i,j) + scalar;
+            }
+        }
+
+        return new Matrix(values);
     }
 
     public static Matrix subtract(Matrix A, Matrix B) {
+        if (A == null || B == null) {
+            throw new IllegalArgumentException("Matrices cannot be null");
+        }
+
         if(A.rowCount() != B.rowCount() || A.colCount() != B.colCount()) {
             throw new IllegalArgumentException("Matrix Dimensions do not match!");
         }
@@ -97,7 +122,47 @@ public class Matrix {
         return new Matrix(values);
     }
 
+    public static Matrix subtractScalar(Matrix A, int scalar) {
+        if (A == null) {
+            throw new IllegalArgumentException("Matrix cannot be null");
+        }
+
+        int row = A.rowCount();
+        int col = A.colCount();
+        double[][] values = new double[row][col];
+
+        for(int i = 0; i < row; i++) {
+            for(int j = 0; j < col; j++) {
+                values[i][j] = A.get(i,j) - scalar;
+            }
+        }
+
+        return new Matrix(values);
+    }
+
+    public static Matrix subtractScalar(int scalar, Matrix A) {
+        if (A == null) {
+            throw new IllegalArgumentException("Matrix cannot be null");
+        }
+
+        int row = A.rowCount();
+        int col = A.colCount();
+        double[][] values = new double[row][col];
+
+        for(int i = 0; i < row; i++) {
+            for(int j = 0; j < col; j++) {
+                values[i][j] = scalar - A.get(i,j);
+            }
+        }
+
+        return new Matrix(values);
+    }
+
     public static Vector multiplyVector(Matrix W, Vector x) {
+        if (W == null || x == null) {
+            throw new IllegalArgumentException("Matrix and vector cannot be null");
+        }
+
         if(W.colCount() != x.size()) {
             throw new IllegalArgumentException("Dimensions do not match!");
         }
@@ -113,14 +178,19 @@ public class Matrix {
     }
 
     public static Matrix multiply(Matrix A, Matrix B) {
+        if (A == null || B == null) {
+            throw new IllegalArgumentException("Matrices cannot be null");
+        }
 
         if(A.colCount() != B.rowCount()) {
             throw new IllegalArgumentException("Matrix Dimensions do not match!");
         }
 
         double[][] values = new double[A.rowCount()][B.colCount()];
+
         for(int i = 0; i < A.rowCount(); i++) {
             Vector row = A.rows[i];
+
             for(int j = 0; j < B.colCount(); j++) {
                 values[i][j] = Vector.dot(row, B.getColumn(j));
             }
@@ -130,6 +200,10 @@ public class Matrix {
     }
 
     public static Matrix elementWiseMultiply(Matrix A, Matrix B) {
+        if (A == null || B == null) {
+            throw new IllegalArgumentException("Matrices cannot be null");
+        }
+
         if(A.rowCount() != B.rowCount() || A.colCount() != B.colCount()) {
             throw new IllegalArgumentException("Matrix Dimensions do not match!");
         }
@@ -141,6 +215,24 @@ public class Matrix {
         for(int i = 0; i < row; i++) {
             for(int j = 0; j < col; j++) {
                 values[i][j] = A.get(i,j) * B.get(i,j);
+            }
+        }
+
+        return new Matrix(values);
+    }
+
+    public static Matrix multiplyScalar(Matrix A, int scalar) {
+        if (A == null) {
+            throw new IllegalArgumentException("Matrix cannot be null");
+        }
+
+        int row = A.rowCount();
+        int col = A.colCount();
+        double[][] values = new double[row][col];
+
+        for(int i = 0; i < row; i++) {
+            for(int j = 0; j < col; j++) {
+                values[i][j] = A.get(i,j) * scalar;
             }
         }
 
